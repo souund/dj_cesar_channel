@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import cesar1 from "@/assets/cesar1.jpg";
-import cesar2 from "@/assets/cesar2.jpg";
-import cesar3 from "@/assets/cesar3.jpg";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/")({
   component: EPK,
@@ -44,13 +42,10 @@ const ARCHIVO = [
   { m: "Sep", y: "2025", name: "Sesión Residencia · Toronto", sub: "Drake One Fifty · 4h", tags: ["Internacional", "Club"] },
 ];
 
-const GALLERY = [
-  { src: cesar1, alt: "Performance en vivo", cap: "Performance · CDMX", cls: "tall" as const, n: "01 / 05" },
-  { src: cesar2, alt: "Cabina / controles", cap: "Cabina · Pioneer DDJ", cls: "wide" as const, n: "02 / 05" },
-  { src: cesar3, alt: "Retrato editorial", cap: "Retrato oficial · 2026", cls: "" as const, n: "03 / 05" },
-  { src: cesar1, alt: "Atmósfera", cap: "Atmósfera · Roma Norte", cls: "tall" as const, n: "04 / 05" },
-  { src: cesar2, alt: "Detalle técnico", cap: "Detalle técnico", cls: "wide" as const, n: "05 / 05" },
-];
+const GALLERY = IMAGES.gallery.map((g, i, arr) => ({
+  ...g,
+  n: `${String(i + 1).padStart(2, "0")} / ${String(arr.length).padStart(2, "0")}`,
+}));
 
 /* ─────────── tiny hooks / parts ─────────── */
 function useReveal() {
@@ -223,7 +218,7 @@ function EPK() {
 
       {/* HERO */}
       <section id="hero" className="hero">
-        <img src={cesar1} alt="DJ Cesar Channel en cabina" className="hero-bg" width={1600} height={1920} fetchPriority="high" />
+        <img src={IMAGES.hero} alt="DJ Cesar Channel en cabina" className="hero-bg" width={1600} height={1920} fetchPriority="high" />
         <div className="beams">
           <div className="beam" style={{ left: "20%", height: "75vh", ["--bd" as never]: "7s", ["--bdel" as never]: "0s", ["--ra" as never]: "-25deg", ["--rb" as never]: "-12deg" } as never} />
           <div className="beam" style={{ left: "35%", height: "90vh", ["--bd" as never]: "9s", ["--bdel" as never]: ".8s", ["--ra" as never]: "-8deg", ["--rb" as never]: "5deg" } as never} />
@@ -305,7 +300,7 @@ function EPK() {
           {/* Portrait */}
           <aside className="ficha-portrait reveal">
             <div className="ficha-portrait-frame">
-              <img src={cesar3} alt="Retrato editorial de Cesar Channel" loading="lazy" width={1080} height={1600} />
+              <img src={IMAGES.portrait} alt="Retrato editorial de Cesar Channel" loading="lazy" width={1080} height={1600} />
               <div className="ficha-portrait-cap">
                 <span>F · 1/250 · ISO 400</span>
                 <em>Cesar / 2026</em>
